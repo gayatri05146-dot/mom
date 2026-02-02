@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Amma ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    width: 90%;
+    max-width: 420px;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #ff6b6b;
+}
+
+button {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    margin: 10px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+.option {
+    margin: 10px 0;
+    padding: 12px;
+    background: #ffe0e0;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #ffcccc;
+}
+
+.score {
+    margin-top: 12px;
+    font-weight: bold;
+    color: #ff6b6b;
+}
+
+.shake {
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+
+.emoji {
+    font-size: 32px;
+    animation: pop 1s forwards;
+}
+
+@keyframes pop {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.5); opacity: 1; }
+    100% { transform: scale(1); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="app">
+    <h1>Hi Amma 😄❤️</h1>
+    <p>I made a small fun game just for you 🤭</p>
+    <p>No exams, only smiles 💕</p>
+    <button onclick="startQuiz()">Start 🎉</button>
+</div>
+
+<script>
+const questions = [
+    {
+        q: "Who is the most innocent child in the house?",
+        options: ["Me 😇", "Obviously me", "Who else but me"],
+        answer: "all"
+    },
+    {
+        q: "Who eats snacks secretly at night?",
+        options: ["Dad", "Me 🙈", "Cat"],
+        answer: 1
+    },
+    {
+        q: "Who does Amma love the most?",
+        options: ["Me", "Also me", "Don’t ask silly questions"],
+        answer: "all"
+    },
+    {
+        q: "Who says 'I’ll do it later' and never does?",
+        options: ["Me", "Still me", "100% me"],
+        answer: "all"
+    },
+    {
+        q: "What is Amma’s superpower?",
+        options: [
+            "Finding things I lost",
+            "Knowing everything",
+            "Loving me endlessly ❤️"
+        ],
+        answer: "all"
+    }
+];
+
+let current = 0;
+let score = 0;
+
+function startQuiz() {
+    loadQuestion();
+}
+
+function loadQuestion() {
+    const q = questions[current];
+    app.innerHTML = `
+        <h1>${q.q}</h1>
+        ${q.options.map((o,i)=>`
+            <div class="option" onclick="checkAnswer(${i})">${o}</div>
+        `).join("")}
+        <div class="score">Score: ${score}</div>
+    `;
+}
+
+function checkAnswer(i) {
+    const q = questions[current];
+    const correct = q.answer === "all" || i === q.answer;
+
+    if (correct) {
+        score++;
+        showEmoji();
+        setTimeout(nextQuestion, 800);
+    } else {
+        score--;
+        app.classList.add("shake");
+        setTimeout(()=>app.classList.remove("shake"),400);
+    }
+    document.querySelector(".score").innerText = "Score: " + score;
+}
+
+function showEmoji() {
+    const e = document.createElement("div");
+    e.className = "emoji";
+    e.innerText = "😂❤️";
+    app.appendChild(e);
+    setTimeout(()=>e.remove(),1000);
+}
+
+function nextQuestion() {
+    current++;
+    current < questions.length ? loadQuestion() : endQuiz();
+}
+
+function endQuiz() {
+    app.innerHTML = `
+        <h1>Amma ❤️</h1>
+        <p>No matter the score…</p>
+        <p><strong>You are the answer to everything in my life.</strong></p>
+        <p>Thank you for loving me even when I’m annoying 😄</p>
+        <div style="font-size:36px;">🥰🤗❤️</div>
+        <p style="margin-top:10px;">Love you always 💕</p>
+    `;
+}
+</script>
+
+</body>
+</html>
